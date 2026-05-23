@@ -5,10 +5,11 @@ import httpx
 import random
 import datetime
 
-# --- 1. CONFIGURACIÓN DE TUS LLAVES (CAMBIA ESTO) ---
-GEMINI_KEY = "AIzaSyB8ewtKavkn1gWNBy0gmSgxYlywHuMy3"
-SUPABASE_URL = "https://pepjtysmksyfiivinoub.supabase.co"
-SUPABASE_KEY = "sb_publishable_23ZUiOw1CaH_VHiQPR2YqQ_tEcBUjzv"
+# --- 1. CONFIGURACIÓN DE TUS LLAVES DESDE SECRETS ---
+# Streamlit leerá automáticamente las llaves seguras que pusiste en 'Advanced settings'
+GEMINI_KEY = st.secrets["GEMINI_API_KEY"]
+SUPABASE_URL = st.secrets["SUPABASE_URL"]
+SUPABASE_KEY = st.secrets["SUPABASE_KEY"]
 
 # Inicializar Gemini
 genai.configure(api_key=GEMINI_KEY)
@@ -87,7 +88,7 @@ try:
         res = client.get(f"{SUPABASE_URL}/rest/v1/mi_armario?select=*", headers=headers)
         prendas = res.json()
         
-    if prendas:
+    if prendas and isinstance(prendas, list):
         cols = st.columns(4)
         for idx, prenda in enumerate(prendas):
             with cols[idx % 4]:
@@ -96,5 +97,6 @@ try:
     else:
         st.info("👗 ¡Tu armario digital está listo! Sube tu primera prenda arriba para comenzar a entrenar a tu IA.")
 
-try:
-    # ... algún código de borrado o conexión ...
+except Exception as e:
+    st.info("👗 ¡Tu armario digital está listo! Sube tu primera prenda arriba para comenzar a entrenar a tu IA.")
+
