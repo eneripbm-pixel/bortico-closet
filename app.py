@@ -96,4 +96,5 @@ try:
     else:
         st.info("👗 ¡Tu armario digital está listo! Sube tu primera prenda arriba para comenzar a entrenar a tu IA.")
 
-   
+try:
+    # ... algún código de borrado o conexión ...
